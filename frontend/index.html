@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <script>
+      // Restore appearance before the app or its stylesheet paints.
+      (() => {
+        let theme = "light";
+        try { if (localStorage.getItem("wg_theme") === "dark") theme = "dark"; } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111613" : "#F7F6F2";
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Magic Planner" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg?v=lift-c3-2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=lift-c3-2" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-lift3-120.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-lift3-152.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-lift3-167.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-lift3-180.png" />
+    <title>Magic Planner</title>
+    <meta name="description" content="Magic Planner — personal planning, Jalali calendar." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Boot watchdog: if the app script never runs (blocked or cut network) or crashes on start,
+      // say so instead of leaving a blank page, and leave a trace in the server log (no personal data).
+      // A build file that arrived cut off can sit in the offline cache and break every start, so
+      // before reloading, the worker is asked to check its copies and fetch broken ones again.
+      (() => {
+        const ping = (kind, detail) => {
+          try { fetch("/boot-" + kind + ".txt?v=" + encodeURIComponent(detail || "") + "&t=" + Date.now(), { cache: "no-store", keepalive: true }).catch(() => {}); } catch (e) {}
+        };
+        const mounted = () => { const root = document.getElementById("root"); return !root || root.childElementCount > 0; };
+        // SHA-256 of the files this page starts with, filled in at build time.
+        const bootSha256 = {};
+        const hex = (buffer) => Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, "0")).join("");
+        // Download a file again past the browser's cache; that also replaces a cut-off copy there.
+        // Browsers without a service worker (Chrome and Firefox on iPhone) otherwise keep it a year.
+        const refetch = async (url) => {
+          const expected = bootSha256[url];
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              const res = await fetch(url, { cache: "reload" });
+              const body = await res.arrayBuffer();
+              if (!res.ok) continue;
+              if (!expected || !(window.crypto && crypto.subtle)) return true;
+              if (hex(await crypto.subtle.digest("SHA-256", body)) === expected) return true;
+            } catch (e) {}
+          }
+          return false;
+        };
+        const askWorkerToRepair = () => new Promise((resolve) => {
+          try {
+            const worker = navigator.serviceWorker && navigator.serviceWorker.controller;
+            if (!worker) return resolve();
+            const channel = new MessageChannel();
+            channel.port1.onmessage = () => resolve();
+            // A worker from before 0.12.11 does not answer.
+            window.setTimeout(resolve, 8000);
+            worker.postMessage({ type: "repair-cache" }, [channel.port2]);
+          } catch (e) { resolve(); }
+        });
+        window.__wgRepairAndReload = (failed) => {
+          let reloaded = false;
+          const reload = () => { if (!reloaded) { reloaded = true; location.reload(); } };
+          window.setTimeout(reload, 25000);
+          const files = Object.keys(bootSha256);
+          if (failed && files.indexOf(failed) < 0) files.push(failed);
+          askWorkerToRepair()
+            .then(() => Promise.all(files.map(refetch)))
+            .then(reload, reload);
+        };
+        window.addEventListener("error", (event) => {
+          if (mounted()) return;
+          const target = event.target || {};
+          const file = String(event.filename || target.src || target.href || "").replace(location.origin, "");
+          ping("error", (String(event.message || "load failed") + " @ " + file).slice(0, 160));
+          if (file.indexOf("/assets/") < 0) return;
+          let last = 0;
+          try { last = Number(sessionStorage.getItem("wg_boot_repair") || 0); } catch (e) {}
+          if (Date.now() - last < 120000) return;
+          try { sessionStorage.setItem("wg_boot_repair", String(Date.now())); } catch (e) {}
+          window.__wgRepairAndReload(file.split("?")[0]);
+        }, true);
+        window.setTimeout(() => {
+          const root = document.getElementById("root");
+          if (!root || root.childElementCount) return;
+          ping("timeout", navigator.onLine ? "online" : "offline");
+          root.innerHTML = '<div dir="rtl" style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;color:#17211c;background:#F7F6F2">'
+            + '<div style="max-width:320px"><p style="font-size:17px;font-weight:700;margin:0 0 8px">برنامه بارگذاری نشد</p>'
+            + '<p style="font-size:14px;line-height:1.8;margin:0 0 16px;color:#4b5650">اینترنت کند است یا بخشی از برنامه نرسید. اینترنت یا فیلترشکن را بررسی کنید و دوباره امتحان کنید.</p>'
+            + '<button onclick="window.__wgRepairAndReload()" style="min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#1B4D3E;color:#fff;font-size:14px;font-weight:700">دوباره امتحان کن</button></div></div>';
+        }, 12000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

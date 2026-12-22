@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Backend tests
+        working-directory: backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          .venv/bin/python manage.py test
+      - name: Frontend typecheck and tests
+        working-directory: frontend
+        run: |
+          npm install
+          npm run lint
+          npm test
+      - name: Compose file is valid
+        run: ENV_FILE=backend/.env.example SECRET_KEY=ci POSTGRES_PASSWORD=ci docker compose config --quiet
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Create isolated test logins
+        env:
+          PGPASSWORD: local-ci
+        run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE planner_owner LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD 'owner-ci';
+          CREATE ROLE planner_runtime LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD 'runtime-ci';
+          CREATE DATABASE planner_upgrade_ci OWNER planner_owner;
+          SQL
+      - name: Backend tests with PostgreSQL row-level security
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://planner_owner:owner-ci@localhost:5432/postgres
+          TEST_RUNTIME_ROLE: planner_runtime
+          TEST_RUNTIME_PASSWORD: runtime-ci
+          DB_CONN_MAX_AGE: 0
+        run: |
+          pip install -r requirements.txt
+          DATABASE_URL=postgres://planner_owner:owner-ci@localhost:5432/planner_upgrade_ci \
+            python manage.py shell -c 'from workgraph.check_postgres_upgrade import check_upgrade; check_upgrade()'
+          python manage.py test --testrunner=workgraph.postgres_runner.RuntimeRoleRunner --noinput

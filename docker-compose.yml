@@ -1,0 +1,188 @@
+# Only the one-shot migration job needs the database owner's credentials.
+x-planner-process: &planner-process
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777
+  logging: &planner-logs
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - workgraph_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: workgraph
+      POSTGRES_USER: workgraph
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - workgraph_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workgraph"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    <<: *planner-process
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    environment:
+      DEBUG: "False"
+      DATABASE_URL: postgres://workgraph:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/workgraph
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *planner-process
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      DEBUG: "False"
+      # Never inherit standalone owner credentials from env_file.
+      POSTGRES_PASSWORD: ""
+      MIGRATE_DATABASE_URL: ""
+      APP_DB_PASSWORD: ""
+      DATABASE_URL: postgres://${APP_DB_USER:-workgraph}:${APP_DB_PASSWORD:-${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}}@db:5432/workgraph
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      ECHO_MAGIC_CODES: ${ECHO_MAGIC_CODES:-false}
+      ENFORCE_PLAN_LIMITS: ${ENFORCE_PLAN_LIMITS:-true}
+      GLOBAL_AI_DAILY_CAP: ${GLOBAL_AI_DAILY_CAP:-40}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CACHE_REDIS_URL: redis://redis:6379/1
+      ASYNC_PROPOSALS_ENABLED: ${ASYNC_PROPOSALS_ENABLED:-true}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_REALTIME_MODEL: ${OPENAI_REALTIME_MODEL:-gpt-live-1}
+      OPENAI_TRANSCRIBE_MODEL: ${OPENAI_TRANSCRIBE_MODEL:-gpt-transcribe}
+      OPENAI_LIVE_TRANSCRIBE_MODEL: ${OPENAI_LIVE_TRANSCRIBE_MODEL:-gpt-live-transcribe}
+      LIVE_TRANSCRIPTION_ENABLED: ${LIVE_TRANSCRIPTION_ENABLED:-false}
+      OPENAI_LLM_MODEL_EASY: ${OPENAI_LLM_MODEL_EASY:-gpt-6-luna}
+      OPENAI_LLM_MODEL_MEDIUM: ${OPENAI_LLM_MODEL_MEDIUM:-gpt-6.1-terra}
+      OPENAI_LLM_MODEL_HARD: ${OPENAI_LLM_MODEL_HARD:-gpt-6.1-sol}
+      OPENAI_LLM_MAX_TIER: ${OPENAI_LLM_MAX_TIER:-medium}
+      DECISION_REGISTRY_ENABLED: ${DECISION_REGISTRY_ENABLED:-true}
+      DECISION_REGISTRY_JEV_ENABLED: ${DECISION_REGISTRY_JEV_ENABLED:-false}
+      DECISION_REGISTRY_SHADOW: ${DECISION_REGISTRY_SHADOW:-true}
+      WORKGRAPH_RELEASE_VERSION: ${WORKGRAPH_RELEASE_VERSION:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *planner-process
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      DEBUG: "False"
+      # Never inherit standalone owner credentials from env_file.
+      POSTGRES_PASSWORD: ""
+      MIGRATE_DATABASE_URL: ""
+      APP_DB_PASSWORD: ""
+      TURN_SECRET: ""
+      DATABASE_URL: postgres://${APP_DB_USER:-workgraph}:${APP_DB_PASSWORD:-${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}}@db:5432/workgraph
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      GLOBAL_AI_DAILY_CAP: ${GLOBAL_AI_DAILY_CAP:-40}
+      ENFORCE_PLAN_LIMITS: ${ENFORCE_PLAN_LIMITS:-true}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CACHE_REDIS_URL: redis://redis:6379/1
+      ASYNC_PROPOSALS_ENABLED: ${ASYNC_PROPOSALS_ENABLED:-true}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_REALTIME_MODEL: ${OPENAI_REALTIME_MODEL:-gpt-live-1}
+      OPENAI_TRANSCRIBE_MODEL: ${OPENAI_TRANSCRIBE_MODEL:-gpt-transcribe}
+      OPENAI_LIVE_TRANSCRIBE_MODEL: ${OPENAI_LIVE_TRANSCRIBE_MODEL:-gpt-live-transcribe}
+      LIVE_TRANSCRIPTION_ENABLED: ${LIVE_TRANSCRIPTION_ENABLED:-false}
+      OPENAI_LLM_MODEL_EASY: ${OPENAI_LLM_MODEL_EASY:-gpt-6-luna}
+      OPENAI_LLM_MODEL_MEDIUM: ${OPENAI_LLM_MODEL_MEDIUM:-gpt-6.1-terra}
+      OPENAI_LLM_MODEL_HARD: ${OPENAI_LLM_MODEL_HARD:-gpt-6.1-sol}
+      OPENAI_LLM_MAX_TIER: ${OPENAI_LLM_MAX_TIER:-medium}
+      DECISION_REGISTRY_ENABLED: ${DECISION_REGISTRY_ENABLED:-true}
+      DECISION_REGISTRY_JEV_ENABLED: ${DECISION_REGISTRY_JEV_ENABLED:-false}
+      DECISION_REGISTRY_SHADOW: ${DECISION_REGISTRY_SHADOW:-true}
+      WORKGRAPH_RELEASE_VERSION: ${WORKGRAPH_RELEASE_VERSION:-}
+    command: ["celery", "-A", "workgraph", "worker", "--loglevel=INFO", "--concurrency=2"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  beat:
+    <<: *planner-process
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      DEBUG: "False"
+      # Never inherit standalone owner credentials from env_file.
+      POSTGRES_PASSWORD: ""
+      MIGRATE_DATABASE_URL: ""
+      APP_DB_PASSWORD: ""
+      TURN_SECRET: ""
+      DATABASE_URL: postgres://${APP_DB_USER:-workgraph}:${APP_DB_PASSWORD:-${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}}@db:5432/workgraph
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CACHE_REDIS_URL: redis://redis:6379/1
+      WORKGRAPH_RELEASE_VERSION: ${WORKGRAPH_RELEASE_VERSION:-}
+      OPENAI_API_KEY: ""
+      WEB_PUSH_VAPID_PRIVATE_KEY: ""
+    command: ["celery", "-A", "workgraph", "beat", "--loglevel=INFO", "--pidfile=", "--schedule=/tmp/celerybeat-schedule"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    logging: *planner-logs
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PLANNER_GATEWAY: ${PLANNER_GATEWAY:-127.0.0.1}
+      NGINX_ENVSUBST_FILTER: "^PLANNER_GATEWAY"
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-3088}:80"
+    depends_on:
+      - api
+
+volumes:
+  workgraph_pg:
+  workgraph_redis:

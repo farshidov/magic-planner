@@ -1,0 +1,56 @@
+{
+  "version": "planner-semantic-v1",
+  "labeling_note": "Synthetic seed labels for engineering evaluation; review labels with Persian-speaking product reviewers before tuning or enabling behavior.",
+  "datasets": {
+    "supports_key_result": {
+      "type": "noul",
+      "samples": [
+        {"id":"fa-alignment-01","language":"fa","state":{"key_result":"افزایش کاربران فعال از ۱۰۰۰ به ۱۵۰۰ نفر","task":"مصاحبه با پنج کاربر غیرفعال و ثبت دلیل بازنگشتن آن‌ها"},"expected":true},
+        {"id":"fa-alignment-02","language":"fa","state":{"key_result":"کاهش زمان پاسخ‌گویی پشتیبانی به کمتر از دو ساعت","task":"بازطراحی رنگ صفحهٔ ورود"},"expected":false},
+        {"id":"fa-alignment-03","language":"fa","state":{"key_result":"تکمیل نسخهٔ آزمایشی تا پایان ماه","task":"افزودن ثبت خطاهای پرداخت به آزمون‌های نسخهٔ آزمایشی"},"expected":true},
+        {"id":"en-alignment-01","language":"en","state":{"key_result":"Increase weekly active users from 1,000 to 1,500","task":"Interview five inactive users and record why they stopped returning"},"expected":true},
+        {"id":"en-alignment-02","language":"en","state":{"key_result":"Reduce support response time below two hours","task":"Redesign the sign-in page colors"},"expected":false},
+        {"id":"en-alignment-03","language":"en","state":{"key_result":"Complete the pilot release by month end","task":"Add payment failure logging to the pilot release tests"},"expected":true}
+      ]
+    },
+    "initiative_fit": {
+      "type": "choice",
+      "options": {"candidate_1":"Improve first-week activation","candidate_2":"Stabilize payment processing","candidate_3":"none"},
+      "samples": [
+        {"id":"fa-fit-01","language":"fa","state":{"task":"تماس با کاربرانی که ثبت‌نام را نیمه‌کاره گذاشتند","initiatives":{"candidate_1":"بهبود فعال‌سازی هفتهٔ اول","candidate_2":"پایدارسازی پرداخت"}},"expected":"candidate_1"},
+        {"id":"fa-fit-02","language":"fa","state":{"task":"بازآزمایی تراکنش‌های ناموفق با بانک","initiatives":{"candidate_1":"بهبود فعال‌سازی هفتهٔ اول","candidate_2":"پایدارسازی پرداخت"}},"expected":"candidate_2"},
+        {"id":"fa-fit-03","language":"fa","state":{"task":"رزرو بلیت قطار برای سفر شخصی","initiatives":{"candidate_1":"بهبود فعال‌سازی هفتهٔ اول","candidate_2":"پایدارسازی پرداخت"}},"expected":"none"},
+        {"id":"en-fit-01","language":"en","state":{"task":"Call people who abandoned the sign-up flow","initiatives":{"candidate_1":"Improve first-week activation","candidate_2":"Stabilize payment processing"}},"expected":"candidate_1"},
+        {"id":"en-fit-02","language":"en","state":{"task":"Replay failed bank transactions in the test environment","initiatives":{"candidate_1":"Improve first-week activation","candidate_2":"Stabilize payment processing"}},"expected":"candidate_2"},
+        {"id":"en-fit-03","language":"en","state":{"task":"Book a personal weekend train trip","initiatives":{"candidate_1":"Improve first-week activation","candidate_2":"Stabilize payment processing"}},"expected":"none"}
+      ]
+    },
+    "actionability": {
+      "type": "score",
+      "criteria": ["0: Too vague to identify an action.","1: Direction is visible but key action details are missing.","2: A clear action exists but scope or outcome remains ambiguous.","3: A concrete, bounded next action is clear."],
+      "samples": [
+        {"id":"fa-action-01","language":"fa","state":{"task":"روی محصول کار کنم"},"expected_min":0,"expected_max":0.5},
+        {"id":"fa-action-02","language":"fa","state":{"task":"پیشنهاد قیمت را تا پنجشنبه برای سارا ایمیل کنم"},"expected_min":2.5,"expected_max":3},
+        {"id":"fa-action-03","language":"fa","state":{"task":"بررسی تجربهٔ ورود کاربران جدید"},"expected_min":1,"expected_max":2},
+        {"id":"en-action-01","language":"en","state":{"task":"Work on the product"},"expected_min":0,"expected_max":0.5},
+        {"id":"en-action-02","language":"en","state":{"task":"Email the pricing proposal to Sara by Thursday"},"expected_min":2.5,"expected_max":3},
+        {"id":"en-action-03","language":"en","state":{"task":"Review the new-user sign-in experience"},"expected_min":1,"expected_max":2}
+      ]
+    },
+    "reflection_classification": {
+      "type": "choice",
+      "options": {"actions_not_effective":"Evidence says chosen actions did not work","external_blocker":"An external obstacle prevented progress","outcome_more_time":"The outcome may need more time","metric_mismatch":"The metric does not represent progress","unclear":"Evidence is insufficient or mixed"},
+      "samples": [
+        {"id":"fa-reflection-01","language":"fa","state":{"reflection":"سه آزمایش انجام دادم، اما هیچ‌کدام نرخ تبدیل را بهتر نکرد."},"expected":"actions_not_effective"},
+        {"id":"fa-reflection-02","language":"fa","state":{"reflection":"دسترسی آزمایشگاه یک هفته به‌دلیل قطعی برق ممکن نبود."},"expected":"external_blocker"},
+        {"id":"fa-reflection-03","language":"fa","state":{"reflection":"کارها انجام شد، اما نتیجه احتمالاً تا دورهٔ بعد دیده نمی‌شود."},"expected":"outcome_more_time"},
+        {"id":"fa-reflection-04","language":"fa","state":{"reflection":"عدد بازدید بالا رفت ولی هدف، رضایت مشتری بود."},"expected":"metric_mismatch"},
+        {"id":"en-reflection-01","language":"en","state":{"reflection":"I ran three tests, but none improved conversion."},"expected":"actions_not_effective"},
+        {"id":"en-reflection-02","language":"en","state":{"reflection":"A power outage blocked lab access for a week."},"expected":"external_blocker"},
+        {"id":"en-reflection-03","language":"en","state":{"reflection":"The work is done, but the outcome may take another cycle to appear."},"expected":"outcome_more_time"},
+        {"id":"en-reflection-04","language":"en","state":{"reflection":"Page views rose, but the goal was customer satisfaction."},"expected":"metric_mismatch"},
+        {"id":"en-reflection-05","language":"en","state":{"reflection":"Some work happened and there was also an unexpected delay; I cannot tell what mattered."},"expected":"unclear"}
+      ]
+    }
+  }
+}

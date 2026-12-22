@@ -1,0 +1,768 @@
+{
+  "description": "Synthetic offline scenarios; no provider calibration is implied.",
+  "cases": [
+    {
+      "key": "work.create",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "capture.date",
+      "family": "capture",
+      "authority": "explicit_date_then_code",
+      "requires_confirmation": false,
+      "expected": "explicit_value_controls"
+    },
+    {
+      "key": "capture.text_date",
+      "family": "capture",
+      "authority": "explicit_date_then_code",
+      "requires_confirmation": false,
+      "expected": "explicit_value_controls"
+    },
+    {
+      "key": "work.status",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.actual_execution",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.delete",
+      "family": "work",
+      "authority": "user_click_and_code_child_guard",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.recurrence",
+      "family": "work",
+      "authority": "user_click_and_code",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "hierarchy.parent",
+      "family": "hierarchy",
+      "authority": "user_click_and_code_hierarchy",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "hierarchy.legal_parent",
+      "family": "hierarchy",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "objective.dates",
+      "family": "objective",
+      "authority": "explicit_date",
+      "requires_confirmation": false,
+      "expected": "explicit_value_controls"
+    },
+    {
+      "key": "kr.target",
+      "family": "kr",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "kr.current",
+      "family": "kr",
+      "authority": "user_confirmed_current",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "initiative.priority",
+      "family": "initiative",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "task.importance_urgency",
+      "family": "work",
+      "authority": "user_click_or_code_default",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "today.membership",
+      "family": "today",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "today.rank",
+      "family": "today",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "today.pin",
+      "family": "today",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "today.defer",
+      "family": "today",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "today.must_win",
+      "family": "today",
+      "authority": "code_pick_jev_shadow",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "execution.complete",
+      "family": "execution",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "planning.daily",
+      "family": "planning",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "planning.weekly",
+      "family": "planning",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "experiment.select",
+      "family": "experiment",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "experiment.outcome",
+      "family": "experiment",
+      "authority": "user_report",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "calendar.reconcile",
+      "family": "calendar",
+      "authority": "explicit_date_and_user_confirm",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "notification.ready",
+      "family": "notification",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "notification.permission",
+      "family": "notification",
+      "authority": "user_gesture_and_platform",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "coach.conversation",
+      "family": "coach",
+      "authority": "code_policy",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "coach.memory",
+      "family": "coach",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "coach.preference",
+      "family": "coach",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.pack",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "proposal.hierarchy_attach",
+      "family": "proposal",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "proposal.onboarding_hierarchy",
+      "family": "proposal",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "proposal.task_decomposition",
+      "family": "proposal",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "proposal.goal_suggestion",
+      "family": "proposal",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "hierarchy_attach",
+      "family": "hierarchy",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "goal_suggestion",
+      "family": "proposal",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "task.parent",
+      "family": "hierarchy",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "goal_breakdown",
+      "family": "proposal",
+      "authority": "user_confirm_and_code_hierarchy",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "coach_high_level",
+      "family": "coach",
+      "authority": "user_confirm_and_code",
+      "requires_confirmation": true,
+      "expected": "review_before_write"
+    },
+    {
+      "key": "policy.master_advisor",
+      "family": "judgment",
+      "authority": "advisor_only_code_authorizes",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "work.edit",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.title",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.body",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.level",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.orphan",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.due",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.defer",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.remind_time",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.importance",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.urgency",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "work.estimate",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "objective.start",
+      "family": "objective",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "objective.end",
+      "family": "objective",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "objective.focus",
+      "family": "objective",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "kr.theme",
+      "family": "kr",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "kr.unit",
+      "family": "kr",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "kr.result",
+      "family": "kr",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "initiative.due",
+      "family": "initiative",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "initiative.metrics",
+      "family": "initiative",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "task.pin",
+      "family": "work",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "today.partly",
+      "family": "today",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "execution.undo",
+      "family": "execution",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "commitment.change",
+      "family": "commitment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "commitment.reschedule",
+      "family": "commitment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "commitment.cancel",
+      "family": "commitment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "commitment.missed_reason",
+      "family": "commitment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "focus.duration",
+      "family": "focus",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "focus.session",
+      "family": "focus",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "focus.cancel",
+      "family": "focus",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.skip",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.reflection",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.adjustment_accept",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.adjustment_edit",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.adjustment_reject",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "weekly.strategic_days",
+      "family": "weekly",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.hypothesis",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.signal",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.actions",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.review",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.lifecycle",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "experiment.evaluation",
+      "family": "experiment",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "calendar.connect",
+      "family": "calendar",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "calendar.select",
+      "family": "calendar",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "calendar.mirror",
+      "family": "calendar",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "calendar.unschedule",
+      "family": "calendar",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "notification.quiet",
+      "family": "notification",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "notification.morning",
+      "family": "notification",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "notification.enable",
+      "family": "notification",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "notification.test",
+      "family": "notification",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "coach.clarification",
+      "family": "coach",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "coach.confirm",
+      "family": "coach",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "coach.edit",
+      "family": "coach",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "coach.reject",
+      "family": "coach",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.focus",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.brain_dump",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.accept",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.first_must_win",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "onboarding.progress",
+      "family": "onboarding",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "extraction.capture",
+      "family": "capture",
+      "authority": "user_input_then_code",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "capture.request",
+      "family": "capture",
+      "authority": "user_click",
+      "requires_confirmation": false,
+      "expected": "user_action_and_code"
+    },
+    {
+      "key": "extraction.coach_intent",
+      "family": "coach",
+      "authority": "code_policy",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "judgment.proposal_safety",
+      "family": "judgment",
+      "authority": "code_gate",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "judgment.proposal_quality",
+      "family": "judgment",
+      "authority": "code_gate",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "judgment.route",
+      "family": "judgment",
+      "authority": "code_policy",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "judgment.parent",
+      "family": "judgment",
+      "authority": "code_hierarchy",
+      "requires_confirmation": false,
+      "expected": "code_policy"
+    },
+    {
+      "key": "guard.parent_cycle",
+      "family": "parent_cycle",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "guard.delete_children",
+      "family": "guard",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    },
+    {
+      "key": "guard.current_confirmation",
+      "family": "kr",
+      "authority": "code_only",
+      "requires_confirmation": false,
+      "expected": "code_decides"
+    }
+  ]
+}

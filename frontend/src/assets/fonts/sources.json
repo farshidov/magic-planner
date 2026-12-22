@@ -1,0 +1,79 @@
+[
+  {
+    "file": "estedad/Estedad-Variable.woff2",
+    "source": "https://raw.githubusercontent.com/aminabedi68/Estedad/97d10596b3a260c040336199c2e83a6305d37663/fonts/Estedad%5Bwght%5D.woff2",
+    "sha256": "b40ce2504e442a79e8adddf1d7b27bc4bd171bb94c9e7c93e0732d095bc051b0",
+    "bytes": 120924,
+    "release": "8.5"
+  },
+  {
+    "file": "estedad/OFL.txt",
+    "source": "https://raw.githubusercontent.com/aminabedi68/Estedad/97d10596b3a260c040336199c2e83a6305d37663/OFL.txt",
+    "sha256": "b0672e6521cd32ca77db2127e23c134719efb0e5d0cf11c2dfc2b23d05b365ce",
+    "bytes": 4388,
+    "release": "8.5"
+  },
+  {
+    "file": "shabnam/Shabnam-Regular.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/shabnam-font/6155d4d7c1cb3cd3f9c3e028c62226d12c36e7e9/dist/Shabnam.woff2",
+    "sha256": "540d3f4e172bd6b5c70dd06bce57e055ce59270e95ea642b414fe0709faaa085",
+    "bytes": 35752,
+    "release": "v5.0.1"
+  },
+  {
+    "file": "shabnam/Shabnam-Medium.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/shabnam-font/6155d4d7c1cb3cd3f9c3e028c62226d12c36e7e9/dist/Shabnam-Medium.woff2",
+    "sha256": "fd5931f57e84baad81cc7243cfc1c83e5ac7f5dd17818d917765063544a54441",
+    "bytes": 37168,
+    "release": "v5.0.1"
+  },
+  {
+    "file": "shabnam/Shabnam-Bold.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/shabnam-font/6155d4d7c1cb3cd3f9c3e028c62226d12c36e7e9/dist/Shabnam-Bold.woff2",
+    "sha256": "1ff187f5320ec4527ebb6a71831b88289a6cb18ca33ac34476b96960f0af7282",
+    "bytes": 37644,
+    "release": "v5.0.1"
+  },
+  {
+    "file": "shabnam/LICENSE",
+    "source": "https://raw.githubusercontent.com/rastikerdar/shabnam-font/6155d4d7c1cb3cd3f9c3e028c62226d12c36e7e9/LICENSE",
+    "sha256": "1db30dc6cadf551c27ad2547ec24a20c8ecd5440e458add9067ae70895151c52",
+    "bytes": 4457,
+    "release": "v5.0.1"
+  },
+  {
+    "file": "sahel/LICENSE",
+    "source": "https://raw.githubusercontent.com/rastikerdar/sahel-font/52ffbf9a00d395fdeab9fbd0dd446f31dcbef9c8/LICENSE",
+    "sha256": "4de56cc5fc458113a5704ec4d850191e640396008a6e45ff2a70d67ea6c5c74f",
+    "bytes": 4518,
+    "release": "v3.4.0"
+  },
+  {
+    "file": "sahel/Sahel-Regular.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/sahel-font/52ffbf9a00d395fdeab9fbd0dd446f31dcbef9c8/dist/Sahel.woff2",
+    "sha256": "df74c625136d60e981abbd32cc75624007e5b36cc41cc5327dff190d22b21772",
+    "bytes": 35408,
+    "release": "v3.4.0"
+  },
+  {
+    "file": "sahel/Sahel-SemiBold.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/sahel-font/52ffbf9a00d395fdeab9fbd0dd446f31dcbef9c8/dist/Sahel-SemiBold.woff2",
+    "sha256": "6e6a49a9c1d148c3679b60f1144e05cf5651838df6362a04a463ce35556bade0",
+    "bytes": 35864,
+    "release": "v3.4.0"
+  },
+  {
+    "file": "sahel/Sahel-Bold.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/sahel-font/52ffbf9a00d395fdeab9fbd0dd446f31dcbef9c8/dist/Sahel-Bold.woff2",
+    "sha256": "162c05c4a6c2e975b07390f923425bb5e170e00c8bd3deccd784f6cb4326d289",
+    "bytes": 35996,
+    "release": "v3.4.0"
+  },
+  {
+    "file": "sahel/Sahel-Black.woff2",
+    "source": "https://raw.githubusercontent.com/rastikerdar/sahel-font/52ffbf9a00d395fdeab9fbd0dd446f31dcbef9c8/dist/Sahel-Black.woff2",
+    "sha256": "12c8dcad8a4269d0be152c74db9116837a5c47f5327c64eb422a5bc6e606f0f2",
+    "bytes": 36008,
+    "release": "v3.4.0"
+  }
+]

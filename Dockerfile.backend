@@ -1,0 +1,19 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends libpq5 && rm -rf /var/lib/apt/lists/*
+
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend /app
+RUN python manage.py collectstatic --noinput || true
+RUN groupadd --gid 10001 planner && useradd --uid 10001 --gid planner \
+    --no-create-home --home-dir /tmp --shell /usr/sbin/nologin planner
+
+EXPOSE 8000
+# Compose runs migrations in a separate, short-lived process.
+USER 10001:10001
+CMD ["gunicorn", "workgraph.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--worker-class", "gthread", "--threads", "4", "--timeout", "60"]

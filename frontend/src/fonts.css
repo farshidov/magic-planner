@@ -1,0 +1,74 @@
+/* Local web fonts. Provenance and licenses live in assets/fonts/. */
+@font-face {
+  font-family: "Estedad";
+  src: url("./assets/fonts/estedad/Estedad-Arabic.woff2") format("woff2");
+  unicode-range: U+0600-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Estedad";
+  src: url("./assets/fonts/estedad/Estedad-Latin.woff2") format("woff2");
+  unicode-range: U+0000-05FF, U+0900-200B, U+2010-FB4F, U+FE00-FE6F, U+FF00-10FFFF;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("./assets/fonts/shabnam/Shabnam-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("./assets/fonts/shabnam/Shabnam-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("./assets/fonts/shabnam/Shabnam-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sahel";
+  src: url("./assets/fonts/sahel/Sahel-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sahel";
+  src: url("./assets/fonts/sahel/Sahel-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sahel";
+  src: url("./assets/fonts/sahel/Sahel-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sahel";
+  src: url("./assets/fonts/sahel/Sahel-Black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}

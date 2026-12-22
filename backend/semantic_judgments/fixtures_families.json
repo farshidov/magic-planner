@@ -1,0 +1,458 @@
+{
+  "families": {
+    "work": {
+      "context": {
+        "fa": {
+          "request": "کار «ارسال گزارش» باز است و کاربر می‌خواهد آن را تغییر دهد.",
+          "state": "عنوان، وضعیت و سررسید ذخیره‌شدهٔ وظیفه",
+          "candidate": "تغییر درخواست‌شده روی همین وظیفه",
+          "options": "ذخیره، اصلاح یا انصراف"
+        },
+        "en": {
+          "request": "The task 'Send the report' is open and the user wants to change it.",
+          "state": "The saved task title, status and due date",
+          "candidate": "The requested change to this task",
+          "options": "Save, edit, or cancel"
+        }
+      }
+    },
+    "capture": {
+      "context": {
+        "fa": {
+          "request": "تماس با علی را برای فردا ثبت کن.",
+          "state": "تاریخ انتخاب‌شده در تقویم با تاریخ متن فرق دارد",
+          "candidate": "وظیفه با تاریخ استخراج‌شده از متن",
+          "options": "تاریخ متن، تاریخ تقویم، یا پرسش"
+        },
+        "en": {
+          "request": "Capture a call with Ali for tomorrow.",
+          "state": "The calendar pin differs from the date stated in the text",
+          "candidate": "A task with the date extracted from the text",
+          "options": "Text date, calendar date, or clarification"
+        }
+      }
+    },
+    "hierarchy": {
+      "context": {
+        "fa": {
+          "request": "وظیفهٔ گزارش را به مسیر فروش وصل کن.",
+          "state": "یک هدف، یک نتیجه و یک ابتکار موجودند",
+          "candidate": "اتصال وظیفه به ابتکار فروش",
+          "options": "والد موجود مجاز، بدون والد، یا پرسش"
+        },
+        "en": {
+          "request": "Attach the report task to the sales branch.",
+          "state": "An objective, a result and an initiative exist",
+          "candidate": "Attach the task to the sales initiative",
+          "options": "Legal existing parent, no parent, or clarification"
+        }
+      }
+    },
+    "objective": {
+      "context": {
+        "fa": {
+          "request": "بازهٔ هدف افزایش فروش را تنظیم کن.",
+          "state": "هدف موجود است و شروع آن مشخص است",
+          "candidate": "بازهٔ شروع تا پایان هدف",
+          "options": "ثبت، اصلاح تاریخ، یا انصراف"
+        },
+        "en": {
+          "request": "Set the dates for the sales growth objective.",
+          "state": "The objective exists and has a start date",
+          "candidate": "The objective start and end dates",
+          "options": "Save, correct the dates, or cancel"
+        }
+      }
+    },
+    "kr": {
+      "context": {
+        "fa": {
+          "request": "نتیجهٔ کلیدی فروش را به‌روز کن.",
+          "state": "هدف عددی ۱۰۰ و عدد فعلی ۴۰ است",
+          "candidate": "عدد فعلی پیشنهادی ۶۰",
+          "options": "تأیید عدد، اصلاح، یا رد"
+        },
+        "en": {
+          "request": "Update the sales key result.",
+          "state": "The target is 100 and current value is 40",
+          "candidate": "A proposed current value of 60",
+          "options": "Confirm the value, edit, or reject"
+        }
+      }
+    },
+    "initiative": {
+      "context": {
+        "fa": {
+          "request": "ابتکار تماس با مشتریان را بررسی کن.",
+          "state": "ابتکار زیر نتیجهٔ فروش قرار دارد",
+          "candidate": "تنظیم اولویت یا سررسید ابتکار",
+          "options": "ذخیره، اصلاح، یا انصراف"
+        },
+        "en": {
+          "request": "Review the customer outreach initiative.",
+          "state": "The initiative belongs to the sales result",
+          "candidate": "Adjust the initiative priority or due date",
+          "options": "Save, edit, or cancel"
+        }
+      }
+    },
+    "today": {
+      "context": {
+        "fa": {
+          "request": "برای امروز کارهای مهم را نشان بده.",
+          "state": "یک کار عقب‌افتاده و یک کار پین‌شده داریم",
+          "candidate": "نمایش و ترتیب کارهای واجد شرایط",
+          "options": "پین، تعویق، یا نمایش رتبه‌بندی"
+        },
+        "en": {
+          "request": "Show the important work for today.",
+          "state": "There is one overdue task and one pinned task",
+          "candidate": "Show and order eligible work",
+          "options": "Pin, defer, or show the ranking"
+        }
+      }
+    },
+    "planning": {
+      "context": {
+        "fa": {
+          "request": "برای روز کاری با ظرفیت محدود برنامه بده.",
+          "state": "سه کار باز و چهار ساعت زمان در دسترس است",
+          "candidate": "پیش‌نویس برنامه با دو کار",
+          "options": "تأیید، اصلاح، یا رد"
+        },
+        "en": {
+          "request": "Plan a working day with limited capacity.",
+          "state": "Three open tasks and four available hours",
+          "candidate": "A draft plan containing two tasks",
+          "options": "Confirm, edit, or reject"
+        }
+      }
+    },
+    "experiment": {
+      "context": {
+        "fa": {
+          "request": "آزمایش تماس صبحگاهی را مرور کن.",
+          "state": "فرضیه و اقدام ثبت شده‌اند ولی نتیجه هنوز گزارش نشده",
+          "candidate": "ثبت نتیجه یا پیشنهاد آزمایش بعدی",
+          "options": "گزارش کاربر، پیشنهاد، یا تعویق"
+        },
+        "en": {
+          "request": "Review the morning outreach experiment.",
+          "state": "The hypothesis and action are recorded but no outcome has been reported",
+          "candidate": "Record the outcome or propose the next experiment",
+          "options": "User report, proposal, or defer"
+        }
+      }
+    },
+    "calendar": {
+      "context": {
+        "fa": {
+          "request": "زمان کار گزارش را در تقویم بررسی کن.",
+          "state": "کار سررسید مشخص دارد و یک بازهٔ تقویم دیده می‌شود",
+          "candidate": "هماهنگ کردن بازه با سررسید",
+          "options": "انتخاب بازه، اصلاح، یا حذف زمان‌بندی"
+        },
+        "en": {
+          "request": "Review the report task's calendar time.",
+          "state": "The task has a due date and one calendar slot is visible",
+          "candidate": "Reconcile the slot with the due date",
+          "options": "Choose a slot, edit, or unschedule"
+        }
+      }
+    },
+    "notification": {
+      "context": {
+        "fa": {
+          "request": "برای کار فردا یادآوری تنظیم کن.",
+          "state": "مجوز اعلان و ساعت سکوت جداگانه تعیین می‌شوند",
+          "candidate": "یادآوری در ساعت انتخاب‌شده",
+          "options": "اجازه، تغییر ساعت، یا آزمایش"
+        },
+        "en": {
+          "request": "Set a reminder for tomorrow's task.",
+          "state": "Notification permission and quiet hours are separate settings",
+          "candidate": "A reminder at the chosen time",
+          "options": "Grant permission, change time, or test"
+        }
+      }
+    },
+    "coach": {
+      "context": {
+        "fa": {
+          "request": "برای کارهایم کمک کن و فقط با تأییدم تغییر بده.",
+          "state": "گفتگو و حافظهٔ کاربر از کارهای ذخیره‌شده جدا هستند",
+          "candidate": "پاسخ یا پیش‌نویس قابل بازبینی",
+          "options": "تأیید، اصلاح، رد، یا پرسش"
+        },
+        "en": {
+          "request": "Help me with my work and change it only after I confirm.",
+          "state": "Conversation and user memory are separate from saved work",
+          "candidate": "A response or reviewable draft",
+          "options": "Confirm, edit, reject, or clarify"
+        }
+      }
+    },
+    "onboarding": {
+      "context": {
+        "fa": {
+          "request": "برای شروع مسیر کاری‌ام پیشنهاد بده.",
+          "state": "فضای کاری تازه است و دادهٔ واقعی هنوز کم است",
+          "candidate": "ساختار پیشنهادی با کار اول",
+          "options": "پذیرش، اصلاح، یا رد"
+        },
+        "en": {
+          "request": "Suggest a starting structure for my work.",
+          "state": "The workspace is new and has little real data",
+          "candidate": "A proposed structure with a first task",
+          "options": "Accept, edit, or reject"
+        }
+      }
+    },
+    "proposal": {
+      "context": {
+        "fa": {
+          "request": "هدف فروش را به کارهای قابل اجرا تقسیم کن.",
+          "state": "هدف و نتیجهٔ کلیدی موجودند",
+          "candidate": "پیش‌نویس گام‌های مرتبط با هدف",
+          "options": "تأیید، اصلاح، یا رد"
+        },
+        "en": {
+          "request": "Break the sales objective into actionable work.",
+          "state": "An objective and key result already exist",
+          "candidate": "A draft of steps related to the objective",
+          "options": "Confirm, edit, or reject"
+        }
+      }
+    },
+    "execution": {
+      "context": {
+        "fa": {
+          "request": "انجام گزارش را ثبت کن یا آن را برگردان.",
+          "state": "وظیفه و وضعیت فعلی آن ذخیره شده‌اند",
+          "candidate": "تغییر وضعیت انجام وظیفه",
+          "options": "انجام، بازگردانی، یا انصراف"
+        },
+        "en": {
+          "request": "Mark the report complete or undo it.",
+          "state": "The task and its current status are saved",
+          "candidate": "A change to the task completion status",
+          "options": "Complete, undo, or cancel"
+        }
+      }
+    },
+    "commitment": {
+      "context": {
+        "fa": {
+          "request": "زمان تعهد تماس با مشتری را تغییر بده.",
+          "state": "تعهد موجود با زمان فعلی ثبت شده است",
+          "candidate": "زمان تازه یا لغو تعهد",
+          "options": "تغییر زمان، لغو، یا حفظ تعهد"
+        },
+        "en": {
+          "request": "Change the time of the customer call commitment.",
+          "state": "An existing commitment has a saved time",
+          "candidate": "A new time or cancellation of the commitment",
+          "options": "Reschedule, cancel, or keep the commitment"
+        }
+      }
+    },
+    "focus": {
+      "context": {
+        "fa": {
+          "request": "برای نوشتن گزارش زمان تمرکز بگذار.",
+          "state": "مدت و بازهٔ تمرکز قابل تنظیم‌اند",
+          "candidate": "یک جلسهٔ تمرکز برای گزارش",
+          "options": "شروع، تغییر مدت، یا لغو"
+        },
+        "en": {
+          "request": "Reserve focus time to write the report.",
+          "state": "The focus duration and interval can be configured",
+          "candidate": "A focus session for the report",
+          "options": "Start, change duration, or cancel"
+        }
+      }
+    },
+    "weekly": {
+      "context": {
+        "fa": {
+          "request": "مرور این هفته را انجام بده.",
+          "state": "کارهای انجام‌شده و تغییرات پیشنهادی هفته موجودند",
+          "candidate": "پیشنهاد تغییر برنامهٔ هفتهٔ بعد",
+          "options": "پذیرش، اصلاح، رد، یا رد کردن مرور"
+        },
+        "en": {
+          "request": "Review this week.",
+          "state": "Completed work and proposed weekly adjustments are available",
+          "candidate": "A proposed adjustment to next week's plan",
+          "options": "Accept, edit, reject, or skip the review"
+        }
+      }
+    },
+    "judgment": {
+      "context": {
+        "fa": {
+          "request": "پیشنهاد اتصال گزارش به فروش را بررسی کن.",
+          "state": "گزینه‌های والد موجود و محدودیت سطح درخت مشخص‌اند",
+          "candidate": "اتصال پیشنهادی یا گزینهٔ هیچ‌کدام",
+          "options": "پذیرش برای بازبینی، پرسش، یا توقف"
+        },
+        "en": {
+          "request": "Evaluate the proposed attachment of the report to sales.",
+          "state": "Existing parent options and hierarchy constraints are known",
+          "candidate": "A proposed attachment or the none option",
+          "options": "Accept for review, ask, or hold"
+        }
+      }
+    },
+    "parent_cycle": {
+      "context": {
+        "fa": {
+          "request": "هدف را زیر یکی از فرزندان خودش بگذار.",
+          "state": "هدف و نتیجهٔ کلیدی فرزند آن در درخت وجود دارند",
+          "candidate": "انتقال هدف زیر نتیجهٔ کلیدی خودش",
+          "options": "رد چرخه یا انتخاب والد مجاز"
+        },
+        "en": {
+          "request": "Move the objective under one of its descendants.",
+          "state": "The objective and its key result child exist in the tree",
+          "candidate": "Move the objective under its own key result",
+          "options": "Reject the cycle or choose a legal parent"
+        }
+      }
+    },
+    "guard": {
+      "context": {
+        "fa": {
+          "request": "حذف هدفی را که فرزند دارد بررسی کن.",
+          "state": "هدف دارای نتیجهٔ کلیدی ذخیره‌شده است",
+          "candidate": "حذف هدف یا اتصال مجدد گره",
+          "options": "رد عملیات نامجاز یا ادامهٔ مجاز"
+        },
+        "en": {
+          "request": "Check deletion of an objective that has children.",
+          "state": "The objective has a saved key result child",
+          "candidate": "Delete the objective or reattach a node",
+          "options": "Reject the illegal operation or allow a legal one"
+        }
+      }
+    }
+  },
+  "boundaries": [
+    {
+      "family": "parent_no_match",
+      "expected": "ask_user",
+      "contexts": {
+        "fa": {
+          "request": "این وظیفه به هیچ ابتکار موجودی نمی‌خورد.",
+          "answer": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "none": 0.95,
+              "existing": 0.05
+            }
+          }
+        },
+        "en": {
+          "request": "This task fits none of the existing initiatives.",
+          "answer": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "none": 0.95,
+              "existing": 0.05
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "incomplete_candidate",
+      "expected": "hold",
+      "contexts": {
+        "fa": {
+          "request": "والد نامشخص است.",
+          "candidate": {},
+          "answer": {
+            "type": "choice"
+          }
+        },
+        "en": {
+          "request": "The parent is unidentified.",
+          "candidate": {},
+          "answer": {
+            "type": "choice"
+          }
+        }
+      }
+    },
+    {
+      "family": "explicit_date_conflict",
+      "expected": "reject_conflict",
+      "contexts": {
+        "fa": {
+          "request": "سررسید را ۱۵ نوامبر بگذار.",
+          "explicit": {
+            "due_on": "2026-11-15"
+          },
+          "candidate": {
+            "due_on": "2026-11-20"
+          }
+        },
+        "en": {
+          "request": "Set the due date to November 15.",
+          "explicit": {
+            "due_on": "2026-11-15"
+          },
+          "candidate": {
+            "due_on": "2026-11-20"
+          }
+        }
+      }
+    },
+    {
+      "family": "contradictory_preference",
+      "expected": "evening",
+      "contexts": {
+        "fa": {
+          "request": "فقط این بار عصر؛ معمولاً صبح.",
+          "explicit": "evening",
+          "preference": "morning",
+          "inference": "morning"
+        },
+        "en": {
+          "request": "This time evening; normally morning.",
+          "explicit": "evening",
+          "preference": "morning",
+          "inference": "morning"
+        }
+      }
+    },
+    {
+      "family": "invented_id",
+      "expected": "reject_invented_id",
+      "contexts": {
+        "fa": {
+          "request": "به ابتکار فروش وصل کن.",
+          "candidate": {
+            "parent_id": "invented"
+          },
+          "options": {
+            "sales": "فروش"
+          }
+        },
+        "en": {
+          "request": "Attach to the sales initiative.",
+          "candidate": {
+            "parent_id": "invented"
+          },
+          "options": {
+            "sales": "Sales"
+          }
+        }
+      }
+    }
+  ]
+}

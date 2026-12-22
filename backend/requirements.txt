@@ -1,0 +1,13 @@
+Django>=5.2,<6
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.5
+django-cors-headers>=4.6
+gunicorn>=23
+python-dotenv>=1.0
+jdatetime>=5.0
+psycopg[binary]>=3.2
+celery[redis]>=5.5,<6
+pywebpush>=2.5,<3
+typesafe-sdk==0.7.2
+cryptography>=44,<51
+requests>=2.32,<3

@@ -1,0 +1,84 @@
+{
+  "version": "2026-11-29",
+  "config_version": "2026-11-29-v2",
+  "effective_at": "2026-11-29T00:00:00Z",
+  "source_url": {
+    "openai": "https://platform.openai.com/pricing/",
+    "openai_models": "https://developers.openai.com/api/docs/models/gpt-live-1.1",
+    "typesafe": "https://docs.typesafe.ai/models"
+  },
+  "currency": "USD",
+  "models": {
+    "gpt-6.1-sol": {
+      "provider": "openai",
+      "service": "llm",
+      "unit": "per_1m_tokens",
+      "input": "2.00",
+      "output": "10.00",
+      "cached_input": "0.10",
+      "cache_write": {
+        "30m": "2.50",
+        "12h": "5.00"
+      }
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai",
+      "service": "llm",
+      "unit": "per_1m_tokens",
+      "input": "1.00",
+      "output": "5.00",
+      "cached_input": "0.05",
+      "cache_write": {
+        "30m": "1.25",
+        "12h": "2.50"
+      }
+    },
+    "gpt-6-luna": {
+      "provider": "openai",
+      "service": "llm",
+      "unit": "per_1m_tokens",
+      "input": "0.10",
+      "output": "0.50",
+      "cached_input": "0.01",
+      "cache_write": {
+        "30m": "0.125",
+        "12h": "0.25"
+      }
+    },
+    "gpt-live-1": {
+      "provider": "openai",
+      "service": "realtime",
+      "unit": "per_minute",
+      "per_minute": "0.05",
+      "standby_per_minute": "0.02"
+    },
+    "gpt-live-transcribe": {
+      "provider": "openai",
+      "service": "transcription",
+      "unit": "per_second",
+      "per_second": "0.0002833333333333333333333333333",
+      "per_minute": "0.017"
+    },
+    "gpt-transcribe": {
+      "provider": "openai",
+      "service": "transcription",
+      "unit": "per_second",
+      "per_second": "0.000075",
+      "per_minute": "0.0045"
+    },
+    "jev-1.14.0": {
+      "provider": "typesafe",
+      "service": "jev",
+      "unit": "per_1m_input_tokens",
+      "input": "0.042",
+      "output": "0"
+    },
+    "gpt-live-1.1": {
+      "provider": "openai",
+      "service": "realtime",
+      "unit": "per_minute",
+      "per_minute": "0.05",
+      "standby_per_minute": "0.02"
+    }
+  }
+}
